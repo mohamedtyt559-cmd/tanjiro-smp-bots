@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TANJIRO SMP BOTS | بوتات سيرفر تانجيرو</title>
+<meta name="description" content="بوتات سيرفر TANJIRO SMP: بوت التشغيل وبوت السوق T SMP MARKET، أوامرهم، وعناوين السيرفر للجافا والبيدروك.">
+<meta name="theme-color" content="#0e7a52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f7f3;
+    --card:#ffffff;
+    --ink:#0f231b;
+    --muted:#5d6f66;
+    --green:#0e7a52;
+    --green-2:#16a06a;
+    --green-soft:#e7f4ee;
+    --gold:#c19a2b;
+    --line:#e2e8e1;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,35,27,.05), 0 8px 24px rgba(15,35,27,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:var(--bg); color:var(--ink);
+    line-height:1.75; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  .haori{height:8px;background:
+    repeating-conic-gradient(from 0deg, #0f231b 0deg 90deg, var(--green) 90deg 180deg);
+    background-size:16px 16px}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+  @media(max-width:719px){
+    .bar{flex-direction:column;align-items:stretch;gap:7px;padding:9px 0}
+    nav{justify-content:space-between;gap:2px;overflow-x:auto}
+    nav a{padding:6px 8px;font-size:12.5px}
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15px;letter-spacing:.3px;white-space:nowrap}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--green),#0b5c3e);color:#fff;display:grid;place-items:center;font-size:15px}
+  nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{padding:7px 11px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+  nav a.on{background:var(--green-soft);color:var(--green)}
+  main{padding:20px 0 40px}
+  section{display:none}
+  section.on{display:block}
+  h1,h2,h3{line-height:1.35;margin:0}
+  .hero{background:linear-gradient(180deg,#ffffff 0%,#eef6f1 100%);border:1px solid var(--line);border-radius:24px;padding:24px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#d7ecdf,transparent 70%)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green-2);display:inline-block}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);color:var(--green);font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
+  .hero h1{font-size:clamp(28px,7vw,44px);font-weight:900;margin:12px 0 6px;letter-spacing:.5px}
+  .hero h1 span{color:var(--green)}
+  .hero p{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
+  .addrs{display:grid;gap:12px;margin-top:18px}
+  .addr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+  .addr .lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+  .addr .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .addr code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:700;direction:ltr;unicode-bidi:embed;color:var(--ink);white-space:nowrap;overflow-x:auto}
+  .addr .btn{flex:0 0 auto;padding:8px 13px}
+  .btn{border:0;border-radius:11px;padding:9px 14px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.primary:active{transform:translateY(1px)}
+  .btn.ghost{background:var(--green-soft);color:var(--green)}
+  .hint{margin-top:14px;font-size:13.5px;color:var(--muted);background:#fffdf3;border:1px solid #f0e5c4;border-radius:12px;padding:10px 13px}
+  .grid{display:grid;gap:14px;margin-top:14px}
+  @media(min-width:720px){ .grid.two{grid-template-columns:1fr 1fr} .addrs{grid-template-columns:1fr 1fr} }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .h2{font-size:19px;font-weight:900;margin:26px 0 4px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding:0 42px 12px 0;font-size:14.5px}
+  .steps li:before{content:counter(s);position:absolute;inset-inline-start:auto;right:0;top:2px;width:26px;height:26px;border-radius:9px;background:var(--green-soft);color:var(--green);font-weight:900;font-size:13px;display:grid;place-items:center}
+  .steps li:last-child{padding-bottom:0}
+  .bot{display:flex;gap:13px;align-items:flex-start}
+  .i{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .bot .ico .i{width:22px;height:22px}
+  .bot .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:var(--green-soft);flex:0 0 auto}
+  .bot h3{font-size:16.5px;font-weight:900}
+  .bot .tag{font-size:12px;color:var(--green);font-weight:700}
+  .bot p{font-size:14px;color:var(--muted);margin:6px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .chip{background:#f3f6f3;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;direction:ltr;font-weight:700;color:#143b2c}
+  .cmd{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 14px;margin-bottom:9px}
+  .cmd code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;font-weight:800;color:var(--green);direction:ltr;unicode-bidi:embed}
+  .cmd div{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .gate{max-width:420px;margin:26px auto 0;text-align:center}
+  .gate input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;text-align:center;margin:12px 0;background:#fff}
+  .gate input:focus{outline:2px solid var(--green-2);outline-offset:1px}
+  .err{color:#b3261e;font-size:13px;min-height:20px}
+  .demo{background:#fff8e6;border:1px solid #f0dfae;color:#7a5c00;border-radius:12px;padding:10px 13px;font-size:13px;margin:0 0 14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
+  .stat .k{font-size:12.5px;color:var(--muted);font-weight:700}
+  .stat .v{font-size:20px;font-weight:900;margin-top:2px}
+  .ok{color:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:12.5px;font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .badge{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+  .badge.wait{background:#fdf1d8;color:#8a6208}
+  footer{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:13px;text-align:center}
+  footer b{color:var(--ink)}
+  .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="haori"></div>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="mark">TS</span> TANJIRO SMP BOTS</div>
+    <nav>
+      <a href="#/" data-r="/">الرئيسية</a>
+      <a href="#/bots" data-r="/bots">البوتات</a>
+      <a href="#/commands" data-r="/commands">الأوامر</a>
+      <a href="#/panel" data-r="/panel">اللوحة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="r/">
+    <div class="hero">
+      <span class="pill"><i class="dot"></i> سيرفر ماين كرافت · جافا و بيدروك</span>
+      <h1>TANJIRO <span>SMP</span></h1>
+      <p>سيرفر صحاب تانجيرو. ادخل، العب، واشتري من السوق بالكوينز. والبوتات هنا بتشغّله وبتشيل طلباتك.</p>
+
+      <div class="addrs">
+        <div class="addr">
+          <div class="lbl"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg> بيدروك (موبايل / كونسول)</div>
+          <div class="row"><code>eu2.freegamehost.xyz:24550</code><button class="btn primary" onclick="copyText('eu2.freegamehost.xyz:24550',this)">انسخ</button></div>
+        </div>
+        <div class="addr">
+          <div class="lbl"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M2 20h20"/></svg> جافا (PC)</div>
+          <div class="row"><code>tanjirosmp.mcserv.world:28143</code><button class="btn primary" onclick="copyText('tanjirosmp.mcserv.world:28143',this)">انسخ</button></div>
+        </div>
+      </div>
+
+      <div class="hint">السيرفر بينام لو مفيش حد جواه. اكتب أي رسالة في قناة <b>#تشغيل-السيرفر</b> على الديسكورد، بوت <b>TANJIRO</b> بيصحيه في دقيقة تقريباً وبيرد عليك.</div>
+    </div>
+
+    <h2 class="h2">إزاي تدخل</h2>
+    <p class="sub">الطريقة مختلفة شوية بين الموبايل والكمبيوتر.</p>
+    <div class="grid two">
+      <div class="card">
+        <h3 style="font-size:15.5px"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg> من الموبايل / البيدروك</h3>
+        <ol class="steps" style="margin-top:10px">
+          <li>افتح ماين كرافت، بعدين <b>Play</b>، بعدين <b>Servers</b>، واضغط <b>Add Server</b>.</li>
+          <li>الاسم <b>TANJIRO SMP</b>، والعنوان <code style="direction:ltr;display:inline-block">eu2.freegamehost.xyz</code>، والبورت <b>24550</b>.</li>
+          <li>احفظ وادخل. محتاج نسخة <b>1.26.70</b> أو أحدث عشان العربي يظهر صح.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15.5px"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M2 20h20"/></svg> من الكمبيوتر / الجافا</h3>
+        <ol class="steps" style="margin-top:10px">
+          <li>افتح ماين كرافت، بعدين <b>Multiplayer</b>، واضغط <b>Add Server</b>.</li>
+          <li>اكتب العنوان <code style="direction:ltr;display:inline-block">tanjirosmp.mcserv.world</code>، والبورت بيتحدد لوحده (28143).</li>
+          <li>ادخل. الجافا والبيدروك بيلعبوا في نفس العالم.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="h2">البوتات</h2>
+    <p class="sub">بوتين شغالين في ديسكورد TANJIRO SMP.</p>
+    <div class="grid two" id="home-bots"></div>
+  </section>
+
+  <!-- ============ BOTS ============ -->
+  <section id="r/bots">
+    <h1 style="font-size:26px;font-weight:900">البوتات</h1>
+    <p class="sub">كل بوت شغال جوه ديسكورد TANJIRO SMP، مفيش أي بوت محتاج تسجيل أو تحميل.</p>
+    <div class="grid two" id="all-bots"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:15.5px"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg> ملاحظة سريعة</h3>
+      <p style="font-size:14px;color:var(--muted);margin:6px 0 0">بوت السوق بيشتغل في روم <b>بيع وشراء</b> بس. الأيتم اللي بتشتريه بيدخل الانفنتوري أول ما تدخل السيرفر، والفلوس هي نفس الكوينز اللي في السيرفر.</p>
+    </div>
+  </section>
+
+  <!-- ============ COMMANDS ============ -->
+  <section id="r/commands">
+    <h1 style="font-size:26px;font-weight:900">الأوامر</h1>
+    <p class="sub">كل أمر في سطر لوحده وتحته وظيفته.</p>
+
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="font-size:16px;font-weight:900"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4"/><path d="M9 13v2M15 13v2"/></svg> TANJIRO · بوت التشغيل</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:4px 0 12px">مفيش أوامر هنا. اكتب أي رسالة في قناة <b>#تشغيل-السيرفر</b> وهو بيفهم لوحده.</p>
+      <div class="cmd"><code>أي رسالة في #تشغيل-السيرفر</code><div>بيصحّي السيرفر لو نايم، وبيرد عليك: «السيرفر بيقوم» أو «السيرفر شغال وجاهز».</div></div>
+      <div class="cmd" style="margin-bottom:0"><code>العنوانين</code><div>بعت الرسالة في القناة؟ هتلاقي رد البوت فيه عنوان البيدروك والجافا.</div></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:16px;font-weight:900"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12h11L21 7H6"/></svg> T SMP MARKET · بوت السوق</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:4px 0 12px">كل الأوامر دي في روم <b>بيع وشراء</b>.</p>
+      <div class="cmd"><code>/market</code><div>بيفتح المتجر، تختار القسم وتشتري بالكوينز.</div></div>
+      <div class="cmd"><code>/buy</code><div>شراء أيتم على طول بالاسم من غير ما تفتح المتجر.</div></div>
+      <div class="cmd"><code>/orders</code><div>طلباتك وحالة كل طلب: مستني التسليم ولا وصل.</div></div>
+      <div class="cmd"><code>/balance</code><div>رصيدك من الكوينز، نفس رصيدك في السيرفر.</div></div>
+      <div class="cmd"><code>/jobs</code><div>المهمات اليومية والأسبوعية ومكافأة كل واحدة.</div></div>
+      <div class="cmd" style="margin-bottom:0"><code>/link</code><div>ربط حسابك في ماين كرافت بالديسكورد: تكتب الأمر في اللعبة فيطلعلك كود، وتكتب نفس الكود في الديسكورد.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL ============ -->
+  <section id="r/panel">
+    <h1 style="font-size:26px;font-weight:900">لوحة التحكم</h1>
+    <p class="sub">محمية بكلمة سر، للآدمن بس.</p>
+
+    <div id="gate" class="card gate">
+      <div style="font-size:30px;color:var(--green)"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3 style="font-size:16.5px;font-weight:900;margin-top:6px">ادخل كلمة السر</h3>
+      <input id="pw" type="password" placeholder="••••••••" autocomplete="off" onkeydown="if(event.key==='Enter')unlock()">
+      <button class="btn primary" style="width:100%" onclick="unlock()">دخول</button>
+      <div class="err" id="err"></div>
+    </div>
+
+    <div id="dash" style="display:none">
+      <div class="demo"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><path d="M12 17.5v.5"/></svg> <b>دي نسخة عرض للواجهة بس.</b> الأرقام والطلبات والأسعار اللي تحت بيانات ثابتة للشكل، ومفيش أي تحكم حقيقي في البوتات من الموقع. التحكم الحقيقي محتاج سيرفر بيشغّل البوت ويوصل باللعبة.</div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+        <div class="stat"><div class="k">TANJIRO (تشغيل)</div><div class="v ok">● شغال</div></div>
+        <div class="stat"><div class="k">T SMP MARKET</div><div class="v ok">● شغال</div></div>
+        <div class="stat"><div class="k">طلبات النهاردة</div><div class="v">18</div></div>
+        <div class="stat"><div class="k">أيتم في المتجر</div><div class="v">1,570</div></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3 style="font-size:15.5px;font-weight:900">آخر الطلبات <span class="badge" style="margin-inline-start:6px">بيانات تجريبية</span></h3>
+        <table>
+          <thead><tr><th>اللاعب</th><th>الأيتم</th><th>السعر</th><th>الحالة</th></tr></thead>
+          <tbody>
+            <tr><td>Zyad</td><td>Diamond Sword</td><td>1,200</td><td><span class="badge">اتسلّم</span></td></tr>
+            <tr><td>Abdelrahman</td><td>Golden Apple ×8</td><td>640</td><td><span class="badge">اتسلّم</span></td></tr>
+            <tr><td>lts Evo</td><td>Ender Pearl ×16</td><td>480</td><td><span class="badge wait">مستني</span></td></tr>
+            <tr><td>Mohamed</td><td>Iron Pickaxe</td><td>150</td><td><span class="badge wait">مستني</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3 style="font-size:15.5px;font-weight:900">أسعار المتجر <span class="badge" style="margin-inline-start:6px">بيانات تجريبية</span></h3>
+        <table>
+          <thead><tr><th>الأيتم</th><th>القسم</th><th>السعر</th></tr></thead>
+          <tbody>
+            <tr><td>Diamond Sword</td><td>أسلحة</td><td>1,200</td></tr>
+            <tr><td>Netherite Ingot</td><td>مواد</td><td>2,500</td></tr>
+            <tr><td>Golden Apple</td><td>أكل</td><td>80</td></tr>
+            <tr><td>Ender Pearl</td><td>مواد</td><td>30</td></tr>
+            <tr><td>Zombie Spawner</td><td>سبونرات</td><td>9,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3 style="font-size:15.5px;font-weight:900">المهمات <span class="badge" style="margin-inline-start:6px">بيانات تجريبية</span></h3>
+        <table>
+          <thead><tr><th>المهمة</th><th>النوع</th><th>المكافأة</th></tr></thead>
+          <tbody>
+            <tr><td>اقتل 20 زومبي</td><td>يومية</td><td>250</td></tr>
+            <tr><td>اجمع 64 خشب</td><td>يومية</td><td>180</td></tr>
+            <tr><td>اكسب 5 قتلات PvP</td><td>أسبوعية</td><td>1,000</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">المهمات بتترجع كل يوم، والأسبوعية بتترجع الاثنين 2 الصبح.</p>
+      </div>
+
+      <button class="btn ghost" style="width:100%;margin-top:14px" onclick="lock()">خروج</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    صنع بحب لـ <b>TANJIRO SMP</b> · <b>Tanjiro Kamado</b><br>
+    <span style="font-size:12px">الموقع ده صفحة معلومات للبوتات وعناوين السيرفر.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">اتنسخ ✓</div>
+
+<script>
+var BOTS = [
+  {
+    ico:"<svg class='i' viewBox='0 0 24 24'><path d='M13 2 4 14h6l-1 8 9-12h-6l1-8z'/></svg>", name:"TANJIRO", tag:"بوت التشغيل", chan:"#تشغيل-السيرفر",
+    desc:"بيصحّي السيرفر لما يكون نايم، وبيرد عليك بالعنوانين عشان تدخل على طول.",
+    chips:["اكتب أي رسالة في القناة"]
+  },
+  {
+    ico:"<svg class='i' viewBox='0 0 24 24'><circle cx='9' cy='20' r='1.4'/><circle cx='18' cy='20' r='1.4'/><path d='M2 3h3l2.6 12h11L21 7H6'/></svg>", name:"T SMP MARKET", tag:"بوت السوق", chan:"#بيع-وشراء",
+    desc:"تشتري بالكوينز وتتابع طلباتك وتشوف رصيدك ومهماتك من الديسكورد. الأيتم بيدخل الانفنتوري أول ما تدخل السيرفر.",
+    chips:["/market","/buy","/orders","/balance","/jobs","/link"]
+  }
+];
+
+function botCard(b){
+  return '<div class="card"><div class="bot"><div class="ico">'+b.ico+'</div><div>'+
+    '<h3>'+b.name+'</h3><div class="tag">'+b.tag+' · '+b.chan+'</div>'+
+    '<p>'+b.desc+'</p><div class="chips">'+b.chips.map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div>'+
+    '</div></div></div>';
+}
+document.getElementById('home-bots').innerHTML = BOTS.map(botCard).join('');
+document.getElementById('all-bots').innerHTML = BOTS.map(botCard).join('');
+
+function route(){
+  var h = location.hash.replace('#','') || '/';
+  if(h.charAt(0) !== '/') h = '/'+h;
+  var found = false;
+  document.querySelectorAll('section').forEach(function(s){
+    var on = (s.id === 'r'+h);
+    s.classList.toggle('on', on);
+    if(on) found = true;
+  });
+  if(!found){ document.getElementById('r/').classList.add('on'); h='/'; }
+  document.querySelectorAll('nav a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-r')===h); });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent = msg || 'اتنسخ ✓';
+  t.classList.add('on');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(function(){t.classList.remove('on')},1600);
+}
+function copyText(txt, btn){
+  var done=function(){ toast('اتنسخ ✓'); if(btn){var o=btn.textContent; btn.textContent='✓'; setTimeout(function(){btn.textContent=o},1200);} };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); });
+  } else { fallbackCopy(txt); done(); }
+}
+function fallbackCopy(txt){
+  var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+var PANEL_PW = 'tanjiro2026';
+function unlock(){
+  var v=document.getElementById('pw').value.trim();
+  if(v===PANEL_PW){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('dash').style.display='block';
+    document.getElementById('err').textContent='';
+    sessionStorage.setItem('tjb','1');
+  } else {
+    document.getElementById('err').textContent='كلمة السر غلط.';
+  }
+}
+function lock(){
+  sessionStorage.removeItem('tjb');
+  document.getElementById('dash').style.display='none';
+  document.getElementById('gate').style.display='block';
+  document.getElementById('pw').value='';
+}
+if(sessionStorage.getItem('tjb')==='1'){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('dash').style.display='block';
+}
+</script>
+</body>
+</html>
