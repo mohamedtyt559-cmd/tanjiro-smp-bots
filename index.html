@@ -111,6 +111,18 @@
   footer b{color:var(--ink)}
   .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
   .toast.on{opacity:1;transform:none}
+
+  .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+  .btn.big{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;font-size:15px;border-radius:13px}
+  .dlmeta{font-size:12.5px;color:var(--muted);direction:ltr;text-align:left;line-height:1.6}
+  .req{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .req:last-child{border-bottom:0;padding-bottom:0}
+  .req .k{font-weight:800;min-width:112px;flex:0 0 auto}
+  .req .v{color:var(--muted)}
+  .codebox{background:#0f231b;color:#d9f2e5;border-radius:12px;padding:11px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.8px;direction:ltr;text-align:left;overflow-x:auto;margin:10px 0 0;line-height:1.9}
+  .codebox b{color:#7fe0b4;font-weight:700}
+  .warn{background:#fff4f2;border:1px solid #f3d3cd;color:#8c2f22;border-radius:12px;padding:11px 13px;font-size:13.5px}
+  @media(max-width:520px){ .req{flex-direction:column;gap:2px} .req .k{min-width:0} }
 </style>
 </head>
 <body>
@@ -123,6 +135,7 @@
       <a href="#/" data-r="/">الرئيسية</a>
       <a href="#/bots" data-r="/bots">البوتات</a>
       <a href="#/commands" data-r="/commands">الأوامر</a>
+      <a href="#/download" data-r="/download">تحميل البوت</a>
       <a href="#/panel" data-r="/panel">اللوحة</a>
     </nav>
   </div>
@@ -209,6 +222,87 @@
       <div class="cmd"><code>/balance</code><div>رصيدك من الكوينز، نفس رصيدك في السيرفر.</div></div>
       <div class="cmd"><code>/jobs</code><div>المهمات اليومية والأسبوعية ومكافأة كل واحدة.</div></div>
       <div class="cmd" style="margin-bottom:0"><code>/link</code><div>ربط حسابك في ماين كرافت بالديسكورد: تكتب الأمر في اللعبة فيطلعلك كود، وتكتب نفس الكود في الديسكورد.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ DOWNLOAD ============ -->
+  <section id="r/download">
+    <h1 style="font-size:26px;font-weight:900">تحميل بوت الواتساب</h1>
+    <p class="sub">بوت كامل لإدارة وحماية جروبات الواتساب. بتنزّله على جهازك أو سيرفرك وتشغّله برقمك انت.</p>
+
+    <div class="hero">
+      <span class="pill"><i class="dot"></i> مجاني · مفيش تسجيل</span>
+      <h2 style="font-size:clamp(21px,5vw,27px);font-weight:900;margin:12px 0 6px">TANJIRO BOT <span style="color:var(--green)">v2.0.0</span></h2>
+      <p>حماية من الروابط والشتيمة والأرقام والبوتات التانية، أوامر إدارة، لوحة أزرار، ترحيب، تحذيرات وطرد، ملصقات، واقتصاد.</p>
+      <div class="dlrow">
+        <a class="btn primary big" href="tanjiro-bot-v2.0.0-public.zip" download>
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+          حمّل الزيب · 865 كيلو
+        </a>
+        <div class="dlmeta">tanjiro-bot-v2.0.0-public.zip<br>47 ملف · من غير أي مفاتيح أو أرقام</div>
+      </div>
+      <div class="hint">الملف اللي بتنزّله مفيهوش أي بيانات. انت اللي تحط رقمك ومفتاحك بنفسك في ملف <code>.env</code> جوه فولدر البوت، والملف ده بيفضل على جهازك.</div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h3 style="font-size:15.5px"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg> المتطلبات</h3>
+        <div style="margin-top:8px">
+          <div class="req"><div class="k">Node.js 20+</div><div class="v">نزّله من nodejs.org وثبّته بالإعدادات الافتراضية.</div></div>
+          <div class="req"><div class="k">رقم مخصص</div><div class="v">رقم واتساب للبوت لوحده، مش رقمك الأساسي.</div></div>
+          <div class="req"><div class="k">رام ومساحة</div><div class="v">512 ميجا رام فاضية و500 ميجا مساحة.</div></div>
+          <div class="req"><div class="k">إنترنت ثابت</div><div class="v">البوت لازم يفضل شغال عشان يرد على الرسايل.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15.5px"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><path d="M12 17.5v.5"/></svg> اقرا ده الأول</h3>
+        <div class="warn" style="margin-top:10px">الطريقة دي غير رسمية (زي واتساب ويب)، وواتساب بيمنعها في شروط الاستخدام. يعني الرقم ممكن يتحظر. عشان كده استخدم رقم مخصص ومتحطهوش على رقمك الأساسي.</div>
+        <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">البوت بيشتغل من جهازك، مفيش أي حاجة بتتبعت لسيرفر بتاعنا. جوه الزيب ملف <b>README.md</b> بالعربي فيه كل التفاصيل والمشاكل الشائعة.</p>
+      </div>
+    </div>
+
+    <h2 class="h2">التنصيب في ٦ خطوات</h2>
+    <p class="sub">على ويندوز. للينكس في الأسفل.</p>
+    <div class="card">
+      <ol class="steps">
+        <li>فك ضغط الزيب في فولدر ثابت، مثال: <code style="direction:ltr;display:inline-block">C:\tanjiro-bot</code>.</li>
+        <li>انسخ ملف <code style="direction:ltr;display:inline-block">.env.example</code> وسمّي النسخة <code style="direction:ltr;display:inline-block">.env</code>، وافتحها بأي محرر نصوص.</li>
+        <li>املا <b>BOT_NUMBER</b> برقم البوت بالصيغة الدولية أرقام بس من غير <code>+</code>، و<b>OWNERS</b> برقمك انت. سيب الباقي زي ما هو.</li>
+        <li>افتح نافذة أوامر في الفولدر (اكتب <code>cmd</code> في شريط العنوان) ونفّذ <code style="direction:ltr;display:inline-block">npm install</code> — أول مرة بس.</li>
+        <li>نفّذ <code style="direction:ltr;display:inline-block">npm start</code>، هتلاقي في الشاشة <b>كود من ٨ أرقام</b>.</li>
+        <li>من الموبايل اللي فيه رقم البوت: واتساب ← الإعدادات ← <b>الأجهزة المرتبطة</b> ← <b>ربط جهاز</b> ← <b>الربط برقم الهاتف</b> ← اكتب الكود. لما تشوف <b>✅ البوت اتوصل بالواتساب</b> يبقى شغّال.</li>
+      </ol>
+    </div>
+
+    <h2 class="h2">أول ما يشتغل</h2>
+    <div class="card">
+      <div class="cmd"><code>ضيف البوت في الجروب واعمله أدمن</code><div>من غير أدمن مش هيقدر يطرد أو يمسح رسايل.</div></div>
+      <div class="cmd"><code>.اوامر</code><div>في الجروب أو من الخاص — بتفتح القايمة بكل الأوامر والأقسام.</div></div>
+      <div class="cmd" style="margin-bottom:0"><code>.حزمه</code><div>الملصقات. و <b>.حسابي</b> و <b>.رصيدي</b> من الخاص.</div></div>
+      <div class="hint" style="margin-top:12px">سيب نافذة البوت مفتوحة. لو قفلتها البوت بيقف. عايزه يفضل شغال ٢٤ ساعة؟ شغّله على سيرفر بـ <b>pm2</b> زي ما هو مكتوب في الـREADME.</div>
+    </div>
+
+    <h2 class="h2">لينكس أو VPS</h2>
+    <div class="card">
+      <div class="codebox">sudo apt update &amp;&amp; sudo apt install -y nodejs npm
+unzip tanjiro-bot-v2.0.0-public.zip -d tanjiro-bot
+cd tanjiro-bot
+cp .env.example .env
+nano .env          <b># املا BOT_NUMBER و OWNERS</b>
+npm install
+npm start</div>
+      <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">عشان يفضل شغال بعد ما تقفل النافذة: <code style="direction:ltr;display:inline-block">npm install -g pm2</code> بعدين <code style="direction:ltr;display:inline-block">pm2 start index.js --name tanjiro-bot</code>.</p>
+    </div>
+
+    <h2 class="h2">حاجات تسأل عنها</h2>
+    <div class="card">
+      <table>
+        <tr><th>السؤال</th><th>الإجابة</th></tr>
+        <tr><td>الردود الذكية محتاجة مفتاح؟</td><td>اختياري. من غير مفتاح البوت بيشتغل عادي بأوامره. لو عايز ردود منطقية حط <b>GEMINI_API_KEY</b> (مجاني من aistudio.google.com).</td></tr>
+        <tr><td>أقدر أربط أكتر من رقم؟</td><td>أيوه، كل رقم في جلسة لوحده. الحد الافتراضي ٨ نسخ.</td></tr>
+        <tr><td>الكود خلص وقته؟</td><td>البوت بيطلّع كود جديد لوحده. استخدم الأحدث.</td></tr>
+        <tr><td>بقفل النافذة والبوت بيقف</td><td>طبيعي. شغّله على سيرفر بـ pm2، أو سيب الجهاز مفتوح.</td></tr>
+      </table>
     </div>
   </section>
 
