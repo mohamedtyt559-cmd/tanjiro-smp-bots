@@ -123,6 +123,7 @@
   .codebox b{color:#7fe0b4;font-weight:700}
   .warn{background:#fff4f2;border:1px solid #f3d3cd;color:#8c2f22;border-radius:12px;padding:11px 13px;font-size:13.5px}
   @media(max-width:520px){ .req{flex-direction:column;gap:2px} .req .k{min-width:0} }
+  @media(max-width:600px){ .codebox{white-space:pre-wrap;word-break:break-word} }
 </style>
 </head>
 <body>
@@ -288,7 +289,7 @@
 unzip tanjiro-bot-v2.0.0-public.zip -d tanjiro-bot
 cd tanjiro-bot
 cp .env.example .env
-nano .env          <b># املا BOT_NUMBER و OWNERS</b>
+nano .env          <b># fill BOT_NUMBER and OWNERS</b>
 npm install
 npm start</div>
       <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">عشان يفضل شغال بعد ما تقفل النافذة: <code style="direction:ltr;display:inline-block">npm install -g pm2</code> بعدين <code style="direction:ltr;display:inline-block">pm2 start index.js --name tanjiro-bot</code>.</p>
